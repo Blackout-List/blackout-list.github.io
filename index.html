@@ -224,6 +224,7 @@ function head(){
 }
 const trash=()=>can()&&gone[S.v].length?`<details id="trash" style="margin-top:24px"><summary>${T('Gelöschte Einträge ({0})',gone[S.v].length)}</summary>${gone[S.v].map(i=>`<div class="back"><span>${esc(i.n)}</span><button data-back="${esc(i.id)}">${T('Zurückholen')}</button></div>`).join('')}</details>`:'';
 const offen=t=>T('Noch offen: ca. {0}',eur(sum(lists.vorrat.filter(i=>i.t===t&&!done.vorrat[i.id]),'p')));
+const ruck=r=>`<p class="gs" id="ruck">${T('Rucksack gesamt: {0} kg, {1} von 60 Litern belegt.',num(sum(r,'kg')),num(sum(r,'l')))}</p>`;
 function draw(){
   head();
   document.querySelectorAll('nav button[data-v]').forEach(b=>b.dataset.v===S.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -245,9 +246,8 @@ function draw(){
     fill('teil',T('Alle Zeiträume'),'t',teile.map(t=>[t,lang[t]]));fill('kat',T('Alle Kategorien'),'',[...new Set(a.map(i=>i.k))].filter(Boolean).map(x=>[x,Tx(x)]).sort((x,y)=>x[1].localeCompare(y[1],LG)).concat(a.some(i=>!i.k)?[[OHNE,T('Ohne Kategorie')]]:[]));fill('shop',T('Alle Geschäfte'),'s');$('ort').checked=!!S.ort;$('only').checked=S.only;
     for(const t of teile){
       const all=a.filter(i=>i.t===t),r=all.filter(visible);if(!r.length)continue;
-      h+=`<section class="zr z-${t}"><div class="zk"><h2>${esc(lang[t])}</h2>${t==='Langzeit'?'<p class="zus">'+T('ZUSÄTZLICHE Produkte zum 10-Tage Notvorrat')+'</p>':''}<p class="gs">${T('{0} Einträge',all.length)} · ${T('ca. {0}',eur(sum(all,'p')))} · ${T('{0} kg',num(sum(all,'kg')))}</p><p class="gs" id="of-${t}">${offen(t)}</p></div>${[...new Set(r.map(i=>i.k))].map(k=>`<h3>${esc(k?Tx(k):T('Ohne Kategorie'))}</h3>${r.filter(i=>i.k===k).map(row).join('')}`).join('')}</section>`;
+      h+=`<section class="zr z-${t}"><div class="zk"><h2>${esc(lang[t])}</h2>${t==='Langzeit'?'<p class="zus">'+T('ZUSÄTZLICHE Produkte zum 10-Tage Notvorrat')+'</p>':''}<p class="gs">${T('{0} Einträge',all.length)} · ${T('ca. {0}',eur(sum(all,'p')))} · ${T('{0} kg',num(sum(all,'kg')))}</p><p class="gs" id="of-${t}">${offen(t)}</p>${t==='Outdoor'?ruck(a.filter(i=>i.r)):''}</div>${[...new Set(r.map(i=>i.k))].map(k=>`<h3>${esc(k?Tx(k):T('Ohne Kategorie'))}</h3>${r.filter(i=>i.k===k).map(row).join('')}`).join('')}</section>`;
     }
-    if(!S.q){const r=a.filter(i=>i.r);h+=`<p class="gs" id="ruck" style="margin-top:20px">${T('Rucksack gesamt: {0} kg, {1} von 60 Litern belegt.',num(sum(r,'kg')),num(sum(r,'l')))}</p>`}
   }
   $('list').innerHTML=(h||`<p>${T('Kein passender Eintrag.')}</p>`)+trash();
   if(open.has('trash')&&$('trash'))$('trash').open=true;
