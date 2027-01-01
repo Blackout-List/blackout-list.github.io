@@ -100,6 +100,11 @@ dialog h2{margin:18px 16px 4px}
 .act #save{flex:1;background:var(--blue);color:var(--on);border:0}.act button:disabled{opacity:.5}
 #sich{margin-top:32px;padding-top:14px;border-top:1px solid var(--line)}#sich h2{margin:0 0 4px;font-size:19px}#sich p{margin:0 0 10px;font-size:15px}#sich button,#s-lad span{display:inline-flex;align-items:center;font:600 16px Barlow,system-ui,sans-serif;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 14px;margin:0 8px 8px 0;cursor:pointer}#s-lad input{position:absolute;opacity:0;width:1px;height:1px}#s-lad input:focus-visible+span{outline:3px solid var(--blue)}#sich :disabled{opacity:.5}
 .back{display:flex;align-items:center;gap:10px;padding:6px 0}.back span{flex:1;overflow-wrap:anywhere}
+/* Erklärvideo beim ersten Start (nur Blackout-List) */
+#film{width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;background:#06323f;color:#fff;overflow:hidden}#film[open]{display:flex;flex-direction:column}#f-kopf,#f-fuss{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 14px;flex:none}#f-kopf{padding-top:max(10px,env(safe-area-inset-top))}#f-fuss{justify-content:center;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#film button,#film select{font:600 17px Barlow,system-ui,sans-serif;width:auto;min-height:48px;border-radius:10px;border:0;padding:0 18px;background:#ffffff26;color:#fff;cursor:pointer}#film select option{color:#1d1613;background:#fff}#film #f-ton,#film .los{background:var(--top);color:#1d1005}#f-ton{font-size:20px;min-height:54px;flex:1;max-width:420px}
+#f-bild{flex:1;min-height:0;position:relative}#f-bild video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#film #f-play{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;background:#000a;font-size:38px;padding:0 0 0 8px}
+#f-auf{font:600 16px Barlow,system-ui,sans-serif;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 14px;cursor:pointer}
 [hidden]{display:none!important}
 @media(max-width:350px){nav button[data-v]{font-size:15px;padding:0 2px}.row{gap:9px}.th{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -116,7 +121,7 @@ dialog h2{margin:18px 16px 4px}
 </div>
 <p class="gs" id="tip">Zum Abhaken auf den Namen tippen, für die Großansicht auf das Bild. Häkchen und Änderungen bleiben nur auf diesem Gerät.</p>
 <div id="list"></div>
-<!--APP--><section id="sich"><h2>Deine Daten sichern</h2><p>Speichert Einträge, Häkchen und Bilder in einer Datei, zum Beispiel vor einem Handywechsel. Die Datei enthält auch deine privaten Angaben.</p><button id="s-neu">Sicherung erstellen</button><label id="s-lad"><input type="file" id="s-datei" accept=".json,application/json"><span>Sicherung laden</span></label><p id="s-txt" role="status"></p></section><!--/APP-->
+<!--APP--><section id="f-sec" style="margin-top:32px"><button class="f-auf" id="f-auf">Erklärvideo ansehen</button><p id="f-txt" role="status"></p></section><dialog id="film" aria-label="Erklärvideo"><div id="f-kopf"><select id="f-spr" aria-label="Sprache / Language"></select><button id="f-zu">Überspringen</button></div><div id="f-bild"><video id="fv" playsinline muted preload="none"></video><button id="f-play" aria-label="Abspielen" hidden>▶</button></div><div id="f-fuss"><button id="f-ton">Ton an</button></div></dialog><section id="sich"><h2>Deine Daten sichern</h2><p>Speichert Einträge, Häkchen und Bilder in einer Datei, zum Beispiel vor einem Handywechsel. Die Datei enthält auch deine privaten Angaben.</p><button id="s-neu">Sicherung erstellen</button><label id="s-lad"><input type="file" id="s-datei" accept=".json,application/json"><span>Sicherung laden</span></label><p id="s-txt" role="status"></p></section><!--/APP-->
 </main>
 <div id="toast" role="status" hidden><span></span><button id="undo">Rückgängig</button></div>
 <nav><button data-v="vorrat">Vorrat</button><button data-v="infos">Infos</button><button id="add" aria-label="Neuer Eintrag" hidden>+</button></nav>
@@ -448,6 +453,26 @@ function sichern(bauen,speichern){
   });
 }
 /*APP*/{
+  // Erklärvideo: startet beim ersten Öffnen von selbst (stumm, weil Browser Ton erst nach einem Tippen erlauben)
+  {
+    const d=$('film'),v=$('fv'),ton=$('f-ton'),pl=$('f-play'),zu=$('f-zu'),sp=$('f-spr'),KEY='nv-film';let auto=false,pech=false;
+    const lies=()=>{try{return localStorage.getItem(KEY)}catch(e){return'1'}},merke=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
+    sp.innerHTML=$('sprache').innerHTML;sp.value=LG;
+    sp.addEventListener('change',()=>{try{localStorage.setItem('nv-sprache',sp.value);localStorage.removeItem(KEY)}catch(e){}location.reload()});
+    const spiel=()=>v.play().catch(()=>{if(d.open&&!pech)pl.hidden=false});
+    const auf=a=>{auto=a;pech=false;$('f-txt').textContent='';v.muted=a;ton.hidden=!a;pl.hidden=true;zu.textContent=T('Überspringen');zu.classList.remove('los');v.src='video-'+(LG==='uk'?'ru':LG)+'.mp4';d.showModal();(a?ton:zu).focus({preventScroll:true});spiel()};
+    ton.addEventListener('click',()=>{v.muted=false;ton.hidden=true;if(v.currentTime<20||v.ended)v.currentTime=0;spiel()});
+    pl.addEventListener('click',spiel);
+    v.addEventListener('click',()=>v.paused?spiel():v.pause());
+    v.addEventListener('play',()=>{pl.hidden=true;zu.textContent=T('Überspringen');zu.classList.remove('los')});
+    v.addEventListener('pause',()=>{pl.hidden=false});
+    v.addEventListener('ended',()=>{ton.hidden=true;zu.textContent=T('Los geht’s');zu.classList.add('los')});
+    v.addEventListener('error',()=>{if(!d.open)return;pech=true;d.close();if(!auto)$('f-txt').textContent=T('Das Video braucht eine Internetverbindung.')});
+    zu.addEventListener('click',()=>d.close());
+    d.addEventListener('close',()=>{if(!pech)merke();v.pause();v.removeAttribute('src');v.load()});
+    $('f-auf').addEventListener('click',()=>auf(false));
+    if(!lies()&&navigator.onLine!==false)auf(true);
+  }
   const PN=window.NV_SPEICHER,ID=/^[\w-]{1,80}$/,FE={vorrat:{t:'s',k:'s',n:'s',m:'n',p:'n',w:'s',u:'s',q:'s',h:'s',kg:'n',l:'n',r:'b',ld:'s',ab:'s',nd:'s'},infos:{g:'s',n:'s',b:'s',u:'s'}};
   const wert=(a,x)=>a==='n'?Number(x)||0:a==='b'?!!x:String(x??'');
   const felder=(v,e)=>{const o={};for(const k in FE[v])if(e&&k in e)o[k]=wert(FE[v][k],e[k]);return o};
