@@ -17,6 +17,16 @@ const db={doc:k=>({set:d=>put(k,d),update:d=>{const[a,b]=k.split('/');return put
 const assets={async upload(b){const id=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),buf=await b.arrayBuffer();
     await tx('bilder',s=>s.put(buf,id));urls[id]=URL.createObjectURL(b);return{id}},
   async delete(id){await tx('bilder',s=>s.delete(id));if(urls[id]){URL.revokeObjectURL(urls[id]);delete urls[id]}}};
+window.NV_SPEICHER={
+  async bilder(um){const d=await base,s=d.transaction('bilder').objectStore('bilder'),[k,v]=await Promise.all([req(s.getAllKeys()),req(s.getAll())]),o={};
+    const an=new Set(Object.values(docs.liste).flatMap(x=>[x.bild,x.klein]));for(let i=0;i<k.length;i++)if(an.has(k[i]))o[k[i]]=await um(new Blob([v[i]]));return o},
+  // alles in einem Schritt: entweder ist die ganze Datei geladen oder nichts
+  async schreiben(neu,weg,bilder){const t=(await base).transaction(['docs','bilder'],'readwrite'),a=t.objectStore('docs'),b=t.objectStore('bilder');
+    for(const k of weg)a.delete(k);for(const c in neu)for(const i in neu[c])a.put(neu[c][i],c+'/'+i);for(const i in bilder)b.put(bilder[i],i);
+    await new Promise((ok,no)=>{t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)});
+    for(const k of weg){const[c,i]=k.split('/');delete docs[c][i]}for(const c in neu)Object.assign(docs[c],neu[c]);
+    for(const i in bilder){if(urls[i])URL.revokeObjectURL(urls[i]);urls[i]=URL.createObjectURL(new Blob([bilder[i]],{type:'image/jpeg'}))}
+    for(const c in neu)(subs[c]||[]).forEach(f=>f(snap(c)));navigator.storage?.persist?.().catch(()=>{})}};
 window.claude={use:async n=>n==='db'?db:n==='assets'?assets:null};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
