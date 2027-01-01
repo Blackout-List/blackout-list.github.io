@@ -104,6 +104,9 @@ dialog h2{margin:18px 16px 4px}
 .act #save{flex:1;background:var(--blue);color:var(--on);border:0}.act button:disabled{opacity:.5}
 #sich{margin-top:32px;padding-top:14px;border-top:1px solid var(--line)}#sich h2{margin:0 0 4px;font-size:19px}#sich p{margin:0 0 10px;font-size:15px}#sich button,#s-lad span{display:inline-flex;align-items:center;font:600 16px Barlow,system-ui,sans-serif;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 14px;margin:0 8px 8px 0;cursor:pointer}#s-lad input{position:absolute;opacity:0;width:1px;height:1px}#s-lad input:focus-visible+span{outline:3px solid var(--blue)}#sich :disabled{opacity:.5}
 .back{display:flex;align-items:center;gap:10px;padding:6px 0}.back span{flex:1;overflow-wrap:anywhere}
+/* Erinnerung an die Sicherung (nur Blackout-List) */
+#e-auf{position:relative}#e-auf.neu::after{content:"";position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:#d3121f;border:2px solid #fff}
+#b-hin{background:var(--soft);border:1px solid var(--line);border-left:5px solid #d3121f;border-radius:10px;padding:12px 12px 12px 14px;margin:0 0 14px}#b-hin p{margin:0 0 10px;font-weight:600}#b-hin div{display:flex;flex-wrap:wrap;gap:8px}#b-hin button{flex:1;font:600 16px Barlow,system-ui,sans-serif;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}#b-hin #b-jetzt{background:var(--blue);color:var(--on);border:0}#sich #b-stand{font-weight:600;white-space:pre-line}
 /* Datenschutz und Impressum (nur Blackout-List) */
 #d-sec{margin-top:24px;text-align:center;font-size:14px;color:var(--dim)}#d-auf{font:inherit;color:inherit;background:none;border:0;padding:0 12px;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#ver{margin:0}
 #ds h3{font-size:17px;margin:18px 16px 4px}#ds p{margin:0 16px 10px;overflow-wrap:anywhere}#ds h2{font-size:22px}#ds h2:not(:first-child){margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}#ds a{display:inline-block;padding:8px 0}
@@ -129,7 +132,7 @@ dialog h2{margin:18px 16px 4px}
 </div>
 <p class="gs" id="tip">Zum Abhaken auf den Namen tippen, für die Großansicht auf das Bild. Häkchen und Änderungen bleiben nur auf diesem Gerät.</p>
 <div id="list"></div>
-<!--APP--><dialog id="ein" aria-labelledby="e-t"><h2 id="e-t">Einstellungen</h2><section id="f-sec"><button class="f-auf" id="f-auf">Erklärvideo ansehen</button><p id="f-txt" role="status"></p></section><section id="sich"><h2>Deine Daten sichern</h2><p>Speichert Einträge, Häkchen und Bilder in einer Datei, zum Beispiel vor einem Handywechsel. Die Datei enthält auch deine privaten Angaben.</p><button id="s-neu">Sicherung erstellen</button><label id="s-lad"><input type="file" id="s-datei" accept=".json,application/json"><span>Sicherung laden</span></label><p id="s-txt" role="status"></p></section><div class="act"><button type="button" id="e-zu">Schließen</button></div></dialog><dialog id="film" aria-label="Erklärvideo"><div id="f-kopf"><select id="f-spr" aria-label="Sprache / Language"></select><button id="f-zu">Überspringen</button></div><div id="f-bild"><video id="fv" playsinline muted preload="none"></video><button id="f-play" aria-label="Abspielen" hidden>▶</button></div><div id="f-fuss"><button id="f-ton">Ton an</button></div></dialog><section id="d-sec"><button id="d-auf">Datenschutz und Impressum</button><p id="ver" data-nr="7" data-tag="2027-01-01"></p></section><dialog id="ds" aria-label="Datenschutz und Impressum"><h2>Datenschutz</h2><h3>Deine Liste bleibt bei dir</h3><p>Häkchen, Änderungen, eigene Einträge und Bilder werden nur auf deinem Gerät gespeichert. Niemand sonst kann sie sehen, auch ich nicht. Gelöscht sind sie, wenn du die Daten dieser Seite im Browser löschst. Auf deinem Gerät merkt sich die App außerdem deine Sprache, ob du das Erklärvideo schon gesehen hast und ob du nicht mitgezählt werden willst. Cookies verwendet sie nicht.</p><h3>Besucherzähler</h3><p>Ich möchte wissen, ob die App gebraucht wird. Öffnest du sie mit Internetverbindung, meldet sie das deshalb dem Dienst GoatCounter (Betreiber: Martin Tournoij, Irland; Server in Deutschland und Finnland). Gezählt werden der Besuch mit Datum und Stunde, die Website oder der Link, über den du gekommen bist, und das Land. Aus deiner Liste wird nichts übertragen.</p><p>Dabei werden technisch bedingt deine IP-Adresse und die Browserkennung übertragen. GoatCounter hält beides bis zu 8 Stunden im Arbeitsspeicher, um mehrfaches Öffnen nur einmal zu zählen, und speichert es nicht dauerhaft. Gespeichert werden nur Summen, die sich keiner Person zuordnen lassen. Rechtsgrundlage ist mein berechtigtes Interesse, die Nutzung der App einzuschätzen (Art. 6 Abs. 1 Buchst. f DSGVO).</p><p><a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">Datenschutz bei GoatCounter (Englisch)</a></p><label id="d-nz"><input type="checkbox" id="d-nicht"><span>Meine Besuche nicht mitzählen</span></label><h3>Aufruf der Seite</h3><p>Die App und das Erklärvideo liegen bei GitHub Pages (GitHub B.V., Niederlande, und GitHub, Inc., USA). Beim Laden erhält GitHub deine IP-Adresse und speichert sie aus Sicherheitsgründen. Wie lange, legt GitHub fest. Daten können dabei in die USA gelangen. GitHub ist nach dem EU-US-Datenschutzrahmen zertifiziert. Rechtsgrundlage ist mein berechtigtes Interesse, die App sicher bereitzustellen (Art. 6 Abs. 1 Buchst. f DSGVO).</p><p><a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutz bei GitHub</a></p><h3>Links und E-Mails</h3><p>Tippst du auf einen Link, zum Beispiel zu einem Geschäft, gilt dort der Datenschutz des jeweiligen Anbieters. Schreibst du mir eine E-Mail, nutze ich deine Angaben nur, um dir zu antworten, und lösche sie, sobald sie nicht mehr gebraucht werden.</p><h3>Deine Rechte</h3><p>Du kannst Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Übertragung deiner Daten verlangen und dich bei einer Datenschutzbehörde beschweren, zum Beispiel an deinem Wohnort. Du musst keine Daten angeben, um die App zu nutzen.</p><p><strong>Du kannst der Verarbeitung aus berechtigtem Interesse jederzeit widersprechen. Beim Besucherzähler genügt dafür das Kästchen oben.</strong></p><h2>Impressum</h2><p>Verantwortlich für diese App und den Datenschutz:</p><p>Sascha Paul Poth<br>Weilstr. 8c<br>61267 Neu-Anspach<br><a href="mailto:blackout-list@t-online.de">blackout-list@t-online.de</a></p><div class="act"><button type="button" id="d-zu">Schließen</button></div></dialog><!--/APP-->
+<!--APP--><div id="b-hin" role="status" hidden><p></p><div><button id="b-jetzt">Jetzt sichern</button><button id="b-spaet">Später</button></div></div><dialog id="ein" aria-labelledby="e-t"><h2 id="e-t">Einstellungen</h2><section id="f-sec"><button class="f-auf" id="f-auf">Erklärvideo ansehen</button><p id="f-txt" role="status"></p></section><section id="sich"><h2>Deine Daten sichern</h2><p>Speichert Einträge, Häkchen und Bilder in einer Datei, zum Beispiel vor einem Handywechsel. Die Datei enthält auch deine privaten Angaben.</p><p id="b-stand"></p><button id="s-neu">Sicherung erstellen</button><label id="s-lad"><input type="file" id="s-datei" accept=".json,application/json"><span>Sicherung laden</span></label><p id="s-txt" role="status"></p></section><div class="act"><button type="button" id="e-zu">Schließen</button></div></dialog><dialog id="film" aria-label="Erklärvideo"><div id="f-kopf"><select id="f-spr" aria-label="Sprache / Language"></select><button id="f-zu">Überspringen</button></div><div id="f-bild"><video id="fv" playsinline muted preload="none"></video><button id="f-play" aria-label="Abspielen" hidden>▶</button></div><div id="f-fuss"><button id="f-ton">Ton an</button></div></dialog><section id="d-sec"><button id="d-auf">Datenschutz und Impressum</button><p id="ver" data-nr="8" data-tag="2027-01-01"></p></section><dialog id="ds" aria-label="Datenschutz und Impressum"><h2>Datenschutz</h2><h3>Deine Liste bleibt bei dir</h3><p>Häkchen, Änderungen, eigene Einträge und Bilder werden nur auf deinem Gerät gespeichert. Niemand sonst kann sie sehen, auch ich nicht. Gelöscht sind sie, wenn du die Daten dieser Seite im Browser löschst. Auf deinem Gerät merkt sich die App außerdem deine Sprache, ob du das Erklärvideo schon gesehen hast, wann du zuletzt eine Sicherung erstellt oder die Erinnerung daran verschoben hast und ob du nicht mitgezählt werden willst. Cookies verwendet sie nicht.</p><h3>Besucherzähler</h3><p>Ich möchte wissen, ob die App gebraucht wird. Öffnest du sie mit Internetverbindung, meldet sie das deshalb dem Dienst GoatCounter (Betreiber: Martin Tournoij, Irland; Server in Deutschland und Finnland). Gezählt werden der Besuch mit Datum und Stunde, die Website oder der Link, über den du gekommen bist, und das Land. Aus deiner Liste wird nichts übertragen.</p><p>Dabei werden technisch bedingt deine IP-Adresse und die Browserkennung übertragen. GoatCounter hält beides bis zu 8 Stunden im Arbeitsspeicher, um mehrfaches Öffnen nur einmal zu zählen, und speichert es nicht dauerhaft. Gespeichert werden nur Summen, die sich keiner Person zuordnen lassen. Rechtsgrundlage ist mein berechtigtes Interesse, die Nutzung der App einzuschätzen (Art. 6 Abs. 1 Buchst. f DSGVO).</p><p><a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">Datenschutz bei GoatCounter (Englisch)</a></p><label id="d-nz"><input type="checkbox" id="d-nicht"><span>Meine Besuche nicht mitzählen</span></label><h3>Aufruf der Seite</h3><p>Die App und das Erklärvideo liegen bei GitHub Pages (GitHub B.V., Niederlande, und GitHub, Inc., USA). Beim Laden erhält GitHub deine IP-Adresse und speichert sie aus Sicherheitsgründen. Wie lange, legt GitHub fest. Daten können dabei in die USA gelangen. GitHub ist nach dem EU-US-Datenschutzrahmen zertifiziert. Rechtsgrundlage ist mein berechtigtes Interesse, die App sicher bereitzustellen (Art. 6 Abs. 1 Buchst. f DSGVO).</p><p><a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutz bei GitHub</a></p><h3>Links und E-Mails</h3><p>Tippst du auf einen Link, zum Beispiel zu einem Geschäft, gilt dort der Datenschutz des jeweiligen Anbieters. Schreibst du mir eine E-Mail, nutze ich deine Angaben nur, um dir zu antworten, und lösche sie, sobald sie nicht mehr gebraucht werden.</p><h3>Deine Rechte</h3><p>Du kannst Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Übertragung deiner Daten verlangen und dich bei einer Datenschutzbehörde beschweren, zum Beispiel an deinem Wohnort. Du musst keine Daten angeben, um die App zu nutzen.</p><p><strong>Du kannst der Verarbeitung aus berechtigtem Interesse jederzeit widersprechen. Beim Besucherzähler genügt dafür das Kästchen oben.</strong></p><h2>Impressum</h2><p>Verantwortlich für diese App und den Datenschutz:</p><p>Sascha Paul Poth<br>Weilstr. 8c<br>61267 Neu-Anspach<br><a href="mailto:blackout-list@t-online.de">blackout-list@t-online.de</a></p><div class="act"><button type="button" id="d-zu">Schließen</button></div></dialog><!--/APP-->
 </main>
 <div id="toast" role="status" hidden><span></span><button id="undo">Rückgängig</button></div>
 <nav><button data-v="vorrat">Vorrat</button><button data-v="infos">Infos</button><button id="add" aria-label="Neuer Eintrag" hidden>+</button></nav>
@@ -459,12 +462,38 @@ function sichern(bauen,speichern){
     }catch(e){if(!['AbortError'].includes(e&&e.name)&&(e&&e.code)!=='declined')meld((e&&e.text)||T('Das hat nicht geklappt. Bitte nochmal versuchen.'))}
     k.disabled=false;
   });
+  return()=>{fertig=null;k.textContent=text};   // vorbereitete Datei verwerfen
 }
 /*APP*/{
+  // Erinnerung an die Sicherung. Gezählt werden Einträge, die nach der letzten Sicherung geändert wurden (Feld at).
+  // Ohne bekannte Sicherung zählt ab dem ersten Start dieser Fassung; geladene Sicherungen haben kein at und zählen nicht.
+  const TAG=864e5,AB=10,ALT=30,PAUSE=7,KS='nv-sicherung';let stand='',frisch=()=>{},B={};
+  try{B=JSON.parse(localStorage.getItem(KS))||{}}catch(e){}
+  const merkeB=x=>{B={...B,...x};try{localStorage.setItem(KS,JSON.stringify(B))}catch(e){}};
+  if(!B.am&&!B.seit)merkeB({seit:new Date().toISOString()});
+  const zahl=seit=>V.reduce((n,v)=>n+Object.values(raw[v]).filter(d=>d.at>seit).length,0);
+  const erinnern=zeigen=>{
+    if(!V.every(v=>ready[v]))return;
+    const ab=B.am||B.seit,n=zahl(ab),jetzt=Date.now(),satz=n===1?T('Du hast 1 Änderung noch nicht gesichert.'):T('Du hast {0} Änderungen noch nicht gesichert.',n);
+    const faellig=(n>=AB||n>0&&jetzt-Date.parse(ab)>=ALT*TAG)&&!(jetzt-(B.spaeter||0)<PAUSE*TAG);
+    $('e-auf').classList.toggle('neu',n>0);$('e-auf').setAttribute('aria-label',n?T('Einstellungen, es gibt ungesicherte Änderungen'):T('Einstellungen'));
+    $('b-stand').textContent=(B.am?T('Letzte Sicherung: {0}',new Date(B.am).toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'})):T('Letzte Sicherung: noch kein Datum bekannt'))+(n?'\n'+satz:'');
+    if(!faellig)$('b-hin').hidden=true;
+    else{$('b-hin').firstChild.textContent=satz;if(zeigen)$('b-hin').hidden=false}
+  };
+  $('tools').before($('b-hin'));
+  // Der Hinweis erscheint nicht mitten beim Abhaken, sonst verrutscht die Liste unter dem Finger
+  let erst=true;
+  document.addEventListener('nv-daten',()=>{erinnern(erst);if(V.every(v=>ready[v]))erst=false});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)erinnern(scrollY<60)});
+  addEventListener('hashchange',()=>erinnern(true));
+  let oben=true;addEventListener('scroll',()=>{const o=scrollY<60;if(o&&!oben)erinnern(true);oben=o},{passive:true});
+  $('b-spaet').addEventListener('click',()=>{merkeB({spaeter:Date.now()});erinnern()});
+  $('b-jetzt').addEventListener('click',()=>{frisch();$('ein').showModal();$('sich').scrollIntoView();$('s-neu').click()});
   // Einstellungen: Zahnrad in der Kopfzeile; Tippen neben das Fenster schließt es
   {
     const d=$('ein');$('e-auf').hidden=false;
-    $('e-auf').addEventListener('click',()=>{d.showModal();d.scrollTop=0});$('e-zu').addEventListener('click',()=>d.close());
+    $('e-auf').addEventListener('click',()=>{if(stand&&zahl(stand))frisch();d.showModal();d.scrollTop=0});$('e-zu').addEventListener('click',()=>d.close());
     d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
   }
   // Fassung dieser Seite: build_app.py schreibt sie fest in die index.html, sie gilt also für das, was gerade läuft (auch offline)
@@ -500,10 +529,11 @@ function sichern(bauen,speichern){
   const PN=window.NV_SPEICHER,ID=/^[\w-]{1,80}$/,FE={vorrat:{t:'s',k:'s',n:'s',m:'n',p:'n',w:'s',u:'s',q:'s',h:'s',kg:'n',l:'n',r:'b',ld:'s',ab:'s',nd:'s'},infos:{g:'s',n:'s',b:'s',u:'s'}};
   const wert=(a,x)=>a==='n'?Number(x)||0:a==='b'?!!x:String(x??'');
   const felder=(v,e)=>{const o={};for(const k in FE[v])if(e&&k in e)o[k]=wert(FE[v][k],e[k]);return o};
-  sichern(async()=>({v:1,art:'blackout-list',docs:{liste:raw.vorrat,infos:raw.infos},bilder:await PN.bilder(b64)}),async(b,name)=>{
+  frisch=sichern(async()=>{stand=new Date().toISOString();return{v:1,art:'blackout-list',docs:{liste:raw.vorrat,infos:raw.infos},bilder:await PN.bilder(b64)}},async(b,name)=>{
     const f=new File([b],name,{type:'application/json'});
-    if(navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});
-    const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);
+    if(navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});
+    else{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+    merkeB({am:stand,spaeter:0});erinnern();
   });
   // Datei der privaten Seite: nur Abweichungen von der Grundliste übernehmen, damit Updates und Sprachen weiter wirken
   const umbauen=o=>{
@@ -518,7 +548,7 @@ function sichern(bauen,speichern){
         d.e=e;if(x.bild&&x.klein){d.bild=x.bild;d.klein=x.klein}
         docs[c][x.id]=d;
       }
-      for(const b of base[v])if(!da.has(b.id)&&!b.id.startsWith('leer-'))docs[c][b.id]={...raw[v][b.id],quelle:'nv',del:true};
+      for(const b of base[v])if(!da.has(b.id)&&!b.id.startsWith('leer-'))docs[c][b.id]={...raw[v][b.id],at:undefined,quelle:'nv',del:true};
       for(const i in raw[v])if(raw[v][i].quelle==='nv'&&raw[v][i].neu&&!da.has(i))weg.push(c+'/'+i);
     }
     return{docs,weg};
@@ -540,7 +570,7 @@ function sichern(bauen,speichern){
     try{
       const r=o.art==='notfallvorrat'?umbauen(o):pruefen(o),bilder={};
       for(const[i,s]of Object.entries(o.bilder||{}))if(ID.test(i))bilder[i]=Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
-      await PN.schreiben(r.docs,r.weg,bilder);
+      await PN.schreiben(r.docs,r.weg,bilder);frisch();
       meld(T('Geladen. Einträge: {0}, Bilder: {1}',Object.keys(r.docs.liste).length+Object.keys(r.docs.infos).length,Object.keys(bilder).length));
     }catch(e){meld(T('Das hat nicht geklappt. Bitte nochmal versuchen.'))}
   });
@@ -563,6 +593,7 @@ window.claude?.use?.('assets').then(a=>{assets=a;if(S.ed)preview()},()=>{});
     if(first){ready[v]=true;if(V.every(x=>ready[x]))clearTimeout(timer)}
     if(first||old!==JSON.stringify([lists[v],gone[v]])){if(S.v===v)draw()}
     else ids.forEach(i=>paint(v,i));
+    document.dispatchEvent(new Event('nv-daten'));
   },()=>{clearTimeout(timer);dead=T('Die Verbindung zum Speicher ist abgebrochen. Bitte die Seite neu öffnen.');draw()});
 })();
 }</script></body></html>
